@@ -1,0 +1,327 @@
+
+        /* Base Environment Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        :root {
+            --ps-grey: #c2c3c7;
+            --ps-grey-dark: #b1b2b6;
+            --ps-grey-light: #d6d7db;
+            --ps-shadow-deep: #5a5b5e;
+            --seam-dark: #828387;
+            --seam-light: rgba(255, 255, 255, 0.8);
+            --cyan-text: #01cfb6;
+            --blue-text: #4a9be0;
+            --led-glow: #6df522;
+        }
+
+        .console-container {
+            position: relative;
+            /* Drop shadow for the entire console on the floor */
+            filter: drop-shadow(0 25px 30px rgba(0, 0, 0, 0.35)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+            transform: scale(0.95);
+        }
+
+        .vents {
+            position: absolute;
+            top: 25px;
+            bottom: 35px;
+            width: 14px;
+            background-color: #9a9c9f;
+            background-image: repeating-linear-gradient(
+                to bottom,
+                #9a9c9f 0px,
+                #9a9c9f 4px,
+                #444548 4px,
+                #444548 7px,
+                #ffffff 7px,
+                #ffffff 8px
+            );
+            z-index: 1;
+            border-radius: 2px;
+            box-shadow: inset 2px 0 5px rgba(0,0,0,0.5);
+        }
+
+        .vents.left {
+            left: -8px;
+            box-shadow: inset -3px 0 5px rgba(0,0,0,0.6);
+        }
+
+        .vents.right {
+            right: -8px;
+            box-shadow: inset 3px 0 5px rgba(0,0,0,0.6);
+        }
+
+        .main-shell {
+            position: relative;
+            width: 780px;
+            height: 560px;
+            background: var(--ps-grey);
+            background: linear-gradient(135deg, var(--ps-grey-light) 0%, var(--ps-grey) 45%, var(--ps-grey-dark) 100%);
+            border-radius: 6px;
+            z-index: 2;
+            /* Simulating the edge bevels */
+            box-shadow: 
+                inset 2px 2px 4px rgba(255, 255, 255, 0.9),
+                inset -2px -2px 6px rgba(0, 0, 0, 0.25),
+                inset 1px -6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Vertical Panel Seams */
+        .seam {
+            position: absolute;
+            background: var(--seam-dark);
+            box-shadow: 1px 1px 1px var(--seam-light);
+        }
+
+        .vertical-seam-left {
+            top: 0;
+            bottom: 12px; /* Stops before the bottom bevel */
+            left: 175px;
+            width: 3px;
+        }
+
+        .vertical-seam-right {
+            top: 0;
+            bottom: 12px;
+            right: 176px;
+            width: 3px;
+        }
+
+        /* The diagonal line pointing towards the center-bottom */
+        .diagonal-seam {
+            position: absolute;
+            bottom: 160px;
+            right: 175px;
+            width: 50px;
+            height: 2.5px;
+            background: var(--seam-dark);
+            box-shadow: 1px 1px 1px var(--seam-light);
+            transform-origin: right center;
+            transform: rotate(-140deg);
+        }
+
+        /* Bottom Bevel / Lip */
+        .bottom-lip {
+           position: absolute;
+           left: 175px;
+           width: 55%;
+           height: 25px;
+           background-color: #000000;
+           margin-top: 70%;    
+           z-index: 99;
+           
+        }
+ .bottom-lip1 {
+           position: absolute;
+           left: 175px;
+           width: 55%;
+           height: 25px;
+           background-color: #000000;
+           margin-top: -12px;    
+           z-index: 99;
+       
+         
+
+
+        }
+      .well {
+    position: absolute;
+    border-radius: 50%;
+    /* Zmieniamy gradient na czarne odcienie, żeby zachować trójwymiarowość wgłębienia */
+    background: linear-gradient(135deg, #1a1a1a, #050505);
+    /* Cienie wpuszczone (inset) z delikatną poświatą, żeby okrąg odciął się na czarnym tle */
+    box-shadow: 
+        inset 3px 3px 5px rgba(0, 0, 0, 0.9), 
+        inset -1px -1px 3px rgba(255, 255, 255, 0.15),
+        0 1px 2px rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+        /* Center Disc Lid Well */
+        .lid-well {
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 490px;
+            height: 490px;
+        }
+
+        /* The actual disc lid */
+        .lid {
+            width: 480px;
+            height: 480px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #cfd0d3, #b8b9bd);
+            box-shadow: 
+                -1.5px -1.5px 3px rgba(0,0,0,0.25),
+                2px 2px 4px rgba(255,255,255,0.8),
+                inset 2px 2px 5px rgba(255,255,255,0.5),
+                inset -3px -3px 8px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Button Wells */
+        .reset-well {
+            top: 330px;
+            left: 35px;
+            width: 54px;
+            height: 54px;
+        }
+
+        .power-well1 {
+            bottom: 32px;
+            left: 30px;
+            width: 110px;
+            height: 110px;
+        }
+
+        .open-well2 {
+            bottom: 32px;
+            right: 30px;
+            width: 110px;
+            height: 110px;
+        }
+
+        .btn {
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #dbdcde 0%, #bbbcbf 70%, #9fa0a4 100%);
+            box-shadow: 
+                3px 4px 7px rgba(0,0,0,0.45),
+                inset -2px -2px 4px rgba(0,0,0,0.3),
+                inset 2px 2px 5px rgba(255,255,255,0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.1s;
+            border: none;
+            outline: none;
+            margin-top: 1%;
+          
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+            box-shadow: 
+                1px 2px 4px rgba(0,0,0,0.4),
+                inset -1px -1px 2px rgba(0,0,0,0.3),
+                inset 1px 1px 3px rgba(255,255,255,0.5);
+        }
+
+        .btn-reset {
+            width: 51px;
+            height: 51px;
+        }
+
+        .btn-power, .btn-open {
+            width: 106px;
+            height: 106px;
+        }
+
+        /* Button Texts */
+        .text-reset {
+            font-size: 9px;
+            font-weight: 800;
+            color: #4b4d52;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 1px rgba(255,255,255,0.4);
+        }
+
+        .text-power {
+            font-size: 13px;
+            font-weight: 900;
+            color: var(--cyan-text);
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 1px rgba(1, 207, 182, 0.3), 1px 1px 1px rgba(255,255,255,0.4);
+        }
+
+        .text-open {
+            font-size: 13px;
+            font-weight: 900;
+            color: var(--blue-text);
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 1px rgba(74, 155, 224, 0.3), 1px 1px 1px rgba(255,255,255,0.4);
+        }
+
+        .led-slit {
+            position: absolute;
+            bottom: 1px;
+            left: 77px;
+            width: 16px;
+            height: 35px;
+            background: #505256;
+            border-radius: 2px 2px 0 0;
+            box-shadow: inset 1px 1px 3px rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 4px;
+        }
+
+        .led-light {
+            width: 18px;
+            height: 23px;
+            background-color: var(--led-glow);
+            border-radius: 30%;
+            box-shadow: 
+                0 0 10px var(--led-glow), 
+                0 0 15px var(--led-glow), 
+                inset 0 0 3px #ffffff;
+           margin-bottom: -5px;
+        }
+
+        /* SONY Logo */
+        .sony-logo {
+            margin-top: 85px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 32px;
+            font-weight: bold;
+            color: #313336;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 1px rgba(255,255,255,0.4);
+        }
+
+        /* PlayStation Logo Group */
+        .ps-logo-group {
+            margin-top: 170px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .ps-svg {
+            width: 90px;
+            height: 70px;
+            filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.25));
+          
+        }
+
+        .ps-text {
+            margin-top: 5px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 20px;
+            font-weight: bold;
+            color: #313336;
+            letter-spacing: -0.5px;
+            text-shadow: 1px 1px 1px rgba(255,255,255,0.4);
+        }
+ 
